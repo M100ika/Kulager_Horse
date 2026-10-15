@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "Kulager") (type "KiCad") (uri "${KIPRJMOD}/kulager-system.kicad_sym") (options "") (descr "Kulager E1 functional module symbols")))

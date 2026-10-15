@@ -1,0 +1,3026 @@
+{
+  "sheets": [
+    {
+      "name": "power",
+      "title": "01 / Питание двух приводов",
+      "notes": [
+        "E1: 2x12V HR OR 2x3S Turnigy. ONE battery adapter at a time. Charge disconnected.",
+        "K1 isolates BOTH precharge and bypass paths. R1 cannot bypass emergency isolation.",
+        "D1 blocks regenerative current into batteries. U5/R2 braking branch is REQUIRED, specification pending.",
+        "Fuse values are initial bench limits, NOT full-power motor ratings. Common GND is a star bus."
+      ],
+      "parts": [
+        {
+          "ref": "X1",
+          "value": "POWER INPUT / one adapter",
+          "pins": [
+            [
+              "P+",
+              "PACK +",
+              "PACK_RAW",
+              "passive"
+            ],
+            [
+              "P-",
+              "PACK -",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "Keyed connector >=40A DC; never connect both adapters",
+          "kind": "module",
+          "sheet": "power"
+        },
+        {
+          "ref": "F1",
+          "value": "30A DC fuse",
+          "pins": [
+            [
+              "1",
+              "1",
+              "PACK_RAW",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "PACK_FUSED",
+              "passive"
+            ]
+          ],
+          "note": "At pack outlet; verify DC interrupt capacity",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "S0",
+          "value": "MAIN DISCONNECT >=40A DC",
+          "pins": [
+            [
+              "1",
+              "1",
+              "PACK_FUSED",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "PACK_SW",
+              "passive"
+            ]
+          ],
+          "note": "Service disconnect, not a GPIO command",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "D1",
+          "value": "STPS60100CT / reverse-current block",
+          "pins": [
+            [
+              "1",
+              "A1",
+              "PACK_SW",
+              "passive"
+            ],
+            [
+              "3",
+              "A2",
+              "PACK_SW",
+              "passive"
+            ],
+            [
+              "2",
+              "K / tab",
+              "PACK_FEED",
+              "passive"
+            ]
+          ],
+          "note": "Anodes parallel; heatsink; verify losses at measured current",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "K1",
+          "value": "DC ISOLATION CONTACTOR",
+          "pins": [
+            [
+              "1",
+              "NO in",
+              "PACK_FEED",
+              "passive"
+            ],
+            [
+              "2",
+              "NO out",
+              "PRECHARGE_IN",
+              "passive"
+            ],
+            [
+              "A1",
+              "24V coil +",
+              "K1_PLUS",
+              "passive"
+            ],
+            [
+              "A2",
+              "coil -",
+              "GND",
+              "passive"
+            ],
+            [
+              "21",
+              "mirror NC",
+              "EDM_START",
+              "passive"
+            ],
+            [
+              "22",
+              "mirror NC",
+              "EDM_MID",
+              "passive"
+            ]
+          ],
+          "note": ">=60VDC / >=40A; 24V coil; verified mirror auxiliary",
+          "kind": "module",
+          "sheet": "power"
+        },
+        {
+          "ref": "R1",
+          "value": "100R / 25W pulse-rated",
+          "pins": [
+            [
+              "1",
+              "1",
+              "PRECHARGE_IN",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "MOTOR_BUS",
+              "passive"
+            ]
+          ],
+          "note": "Precharge; validate bus capacitance and pulse energy",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "K2",
+          "value": "PRECHARGE BYPASS CONTACTOR",
+          "pins": [
+            [
+              "1",
+              "NO in",
+              "PRECHARGE_IN",
+              "passive"
+            ],
+            [
+              "2",
+              "NO out",
+              "MOTOR_BUS",
+              "passive"
+            ],
+            [
+              "A1",
+              "24V coil +",
+              "SAFE24",
+              "passive"
+            ],
+            [
+              "A2",
+              "coil -",
+              "K2_LOW",
+              "passive"
+            ],
+            [
+              "21",
+              "mirror NC",
+              "EDM_MID",
+              "passive"
+            ],
+            [
+              "22",
+              "mirror NC",
+              "EDM_END",
+              "passive"
+            ],
+            [
+              "13",
+              "isolated NO",
+              "3V3",
+              "passive"
+            ],
+            [
+              "14",
+              "NO feedback",
+              "K2_FB",
+              "passive"
+            ]
+          ],
+          "note": ">=60VDC / >=40A; 24V coil; separate NC+NO feedback",
+          "kind": "module",
+          "sheet": "power"
+        },
+        {
+          "ref": "F2",
+          "value": "15A DC / motor L",
+          "pins": [
+            [
+              "1",
+              "1",
+              "MOTOR_BUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "MOTOR_L_PLUS",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "F3",
+          "value": "15A DC / motor R",
+          "pins": [
+            [
+              "1",
+              "1",
+              "MOTOR_BUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "MOTOR_R_PLUS",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "M1",
+          "value": "CubeMars AK80-64 Kv80 L",
+          "pins": [
+            [
+              "P+",
+              "DC +",
+              "MOTOR_L_PLUS",
+              "passive"
+            ],
+            [
+              "P-",
+              "DC -",
+              "GND",
+              "passive"
+            ],
+            [
+              "H",
+              "CAN H",
+              "CAN_H",
+              "passive"
+            ],
+            [
+              "L",
+              "CAN L",
+              "CAN_L",
+              "passive"
+            ],
+            [
+              "REF",
+              "CAN reference",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "Functional terminals: verify actual plug pin order; IDs 4 and 5 proposed",
+          "kind": "module",
+          "sheet": "power"
+        },
+        {
+          "ref": "M2",
+          "value": "CubeMars AK80-64 Kv80 R",
+          "pins": [
+            [
+              "P+",
+              "DC +",
+              "MOTOR_R_PLUS",
+              "passive"
+            ],
+            [
+              "P-",
+              "DC -",
+              "GND",
+              "passive"
+            ],
+            [
+              "H",
+              "CAN H",
+              "CAN_H",
+              "passive"
+            ],
+            [
+              "L",
+              "CAN L",
+              "CAN_L",
+              "passive"
+            ],
+            [
+              "REF",
+              "CAN reference",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "Functional terminals: verify actual plug pin order; IDs 4 and 5 proposed",
+          "kind": "module",
+          "sheet": "power"
+        },
+        {
+          "ref": "C1",
+          "value": "1000uF / 63V low ESR",
+          "pins": [
+            [
+              "+",
+              "+",
+              "MOTOR_BUS",
+              "passive"
+            ],
+            [
+              "-",
+              "-",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "Bulk at distribution; add driver input capacitance",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "R3",
+          "value": "2k2 / 2W bleeder",
+          "pins": [
+            [
+              "1",
+              "1",
+              "MOTOR_BUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "Residual charge remains after K1 opens",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "U5",
+          "value": "BRAKE CHOPPER / REQUIRED",
+          "pins": [
+            [
+              "DC+",
+              "bus +",
+              "MOTOR_BUS",
+              "passive"
+            ],
+            [
+              "DC-",
+              "bus -",
+              "GND",
+              "passive"
+            ],
+            [
+              "BR",
+              "switched resistor",
+              "BRAKE_LOW",
+              "passive"
+            ]
+          ],
+          "note": "Autonomous, powered by bus; ON ~30V, OFF ~28V; >=60V/5A; NOT SELECTED",
+          "kind": "module",
+          "sheet": "power"
+        },
+        {
+          "ref": "R2",
+          "value": "10R / 150W brake resistor",
+          "pins": [
+            [
+              "1",
+              "1",
+              "MOTOR_BUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "BRAKE_LOW",
+              "passive"
+            ]
+          ],
+          "note": "~90W at 30V; pulse energy, cooling and chopper MUST be validated",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "F4",
+          "value": "2A DC / logic",
+          "pins": [
+            [
+              "1",
+              "1",
+              "PACK_SW",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "LOGIC_IN",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "U2",
+          "value": "5V BUCK / D36V50F5",
+          "pins": [
+            [
+              "VIN",
+              "input",
+              "LOGIC_IN",
+              "passive"
+            ],
+            [
+              "GND",
+              "return",
+              "GND",
+              "passive"
+            ],
+            [
+              "VOUT",
+              "5V output",
+              "5V",
+              "passive"
+            ]
+          ],
+          "note": "Pololu #4091; 5.5-50V input; output current thermally limited",
+          "kind": "module",
+          "sheet": "power"
+        },
+        {
+          "ref": "F5",
+          "value": "5A DC / actuators",
+          "pins": [
+            [
+              "1",
+              "1",
+              "PACK_SW",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "AUX_IN",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "power"
+        },
+        {
+          "ref": "U3",
+          "value": "24V REGULATED AUX",
+          "pins": [
+            [
+              "VIN+",
+              "input +",
+              "AUX_IN",
+              "passive"
+            ],
+            [
+              "VIN-",
+              "input -",
+              "GND",
+              "passive"
+            ],
+            [
+              "VOUT+",
+              "24V output",
+              "24V",
+              "passive"
+            ],
+            [
+              "VOUT-",
+              "output return",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "Buck-boost reference DDR-60G-24, 9-36V in, 24V/2.5A; coil budget <=60W",
+          "kind": "module",
+          "sheet": "power"
+        },
+        {
+          "ref": "C2",
+          "value": "470uF / 10V",
+          "pins": [
+            [
+              "1",
+              "1",
+              "5V",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "power"
+        }
+      ]
+    },
+    {
+      "name": "batteries",
+      "title": "02 / Два сменных аккумуляторных адаптера",
+      "notes": [
+        "LEFT: HR5.8-12 pair in SERIES, 24V nominal. RIGHT: Turnigy 3S pair in SERIES, 6S 22.2V / 25.2V full.",
+        "X10 OR X20 mates with X1; X11 OR X21 mates with X2. No electrical connection between adapters.",
+        "For LiPo: B0...B6 are cell taps, NOT all grounds! Upper 3S balance negative is midpoint B3.",
+        "Charge each pack separately after disconnecting power-series AND balance interconnects from this adapter."
+      ],
+      "parts": [
+        {
+          "ref": "BT1",
+          "value": "HR5.8-12 / lower 12V",
+          "pins": [
+            [
+              "-",
+              "negative",
+              "PB_NEG",
+              "passive"
+            ],
+            [
+              "+",
+              "positive",
+              "PB_LOW_PLUS",
+              "passive"
+            ]
+          ],
+          "note": "Capacity and charge limits: confirm manufacturer and case label",
+          "kind": "module",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "F10",
+          "value": "30A near BT1 +",
+          "pins": [
+            [
+              "1",
+              "1",
+              "PB_LOW_PLUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "PB_MID",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "BT2",
+          "value": "HR5.8-12 / upper 12V",
+          "pins": [
+            [
+              "-",
+              "negative",
+              "PB_MID",
+              "passive"
+            ],
+            [
+              "+",
+              "positive",
+              "PB_HIGH_PLUS",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "module",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "F11",
+          "value": "30A near BT2 +",
+          "pins": [
+            [
+              "1",
+              "1",
+              "PB_HIGH_PLUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "PB_POS",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "U10",
+          "value": "2x12V BATTERY MONITOR",
+          "pins": [
+            [
+              "0",
+              "lower -",
+              "PB_NEG",
+              "passive"
+            ],
+            [
+              "MID",
+              "midpoint",
+              "PB_MID",
+              "passive"
+            ],
+            [
+              "24",
+              "upper +",
+              "PB_POS",
+              "passive"
+            ],
+            [
+              "OK1",
+              "healthy NO contact",
+              "PB_OK_A",
+              "passive"
+            ],
+            [
+              "OK2",
+              "healthy NO contact",
+              "PB_OK_B",
+              "passive"
+            ]
+          ],
+          "note": "Monitor BOTH 12V blocks; isolated dry contact closed only while healthy; NOT SELECTED",
+          "kind": "module",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "X10",
+          "value": "PB POWER ADAPTER OUT",
+          "pins": [
+            [
+              "+",
+              "mate X1 P+",
+              "PB_POS",
+              "passive"
+            ],
+            [
+              "-",
+              "mate X1 P-",
+              "PB_NEG",
+              "passive"
+            ]
+          ],
+          "note": "Only one adapter can be fitted",
+          "kind": "module",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "X11",
+          "value": "PB HEALTH PILOT OUT",
+          "pins": [
+            [
+              "1",
+              "mate X2.1",
+              "PB_OK_A",
+              "passive"
+            ],
+            [
+              "2",
+              "mate X2.2",
+              "PB_OK_B",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "module",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "BT3",
+          "value": "Turnigy 3S 5000mAh / lower",
+          "pins": [
+            [
+              "-",
+              "negative / B0",
+              "LI_B0",
+              "passive"
+            ],
+            [
+              "C1",
+              "cell 1 tap",
+              "LI_B1",
+              "passive"
+            ],
+            [
+              "C2",
+              "cell 2 tap",
+              "LI_B2",
+              "passive"
+            ],
+            [
+              "+",
+              "positive / B3",
+              "LI_LOW_PLUS",
+              "passive"
+            ]
+          ],
+          "note": "11.1V nominal /12.6V full; use JST-XH taps only for monitoring",
+          "kind": "module",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "F20",
+          "value": "30A near BT3 +",
+          "pins": [
+            [
+              "1",
+              "1",
+              "LI_LOW_PLUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "LI_B3",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "BT4",
+          "value": "Turnigy 3S 5000mAh / upper",
+          "pins": [
+            [
+              "-",
+              "negative / B3",
+              "LI_B3",
+              "passive"
+            ],
+            [
+              "C1",
+              "cell 4 tap",
+              "LI_B4",
+              "passive"
+            ],
+            [
+              "C2",
+              "cell 5 tap",
+              "LI_B5",
+              "passive"
+            ],
+            [
+              "+",
+              "positive / B6",
+              "LI_HIGH_PLUS",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "module",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "F21",
+          "value": "30A near BT4 +",
+          "pins": [
+            [
+              "1",
+              "1",
+              "LI_HIGH_PLUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "LI_B6",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "U20",
+          "value": "6S LiPo BMS + cell monitor",
+          "pins": [
+            [
+              "B0",
+              "cell tap 0",
+              "LI_B0",
+              "passive"
+            ],
+            [
+              "B1",
+              "cell tap 1",
+              "LI_B1",
+              "passive"
+            ],
+            [
+              "B2",
+              "cell tap 2",
+              "LI_B2",
+              "passive"
+            ],
+            [
+              "B3",
+              "cell tap 3",
+              "LI_B3",
+              "passive"
+            ],
+            [
+              "B4",
+              "cell tap 4",
+              "LI_B4",
+              "passive"
+            ],
+            [
+              "B5",
+              "cell tap 5",
+              "LI_B5",
+              "passive"
+            ],
+            [
+              "B6",
+              "cell tap 6",
+              "LI_B6",
+              "passive"
+            ],
+            [
+              "P+",
+              "protected +",
+              "LI_POS",
+              "passive"
+            ],
+            [
+              "P-",
+              "protected -",
+              "LI_NEG",
+              "passive"
+            ],
+            [
+              "OK1",
+              "healthy NO contact",
+              "LI_OK_A",
+              "passive"
+            ],
+            [
+              "OK2",
+              "healthy NO contact",
+              "LI_OK_B",
+              "passive"
+            ]
+          ],
+          "note": "4.20V/cell LiPo, >=30A continuous, per-cell UV/OV/temperature; dry contact may need separate monitor; NOT SELECTED",
+          "kind": "module",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "X20",
+          "value": "LiPo POWER ADAPTER OUT",
+          "pins": [
+            [
+              "+",
+              "mate X1 P+",
+              "LI_POS",
+              "passive"
+            ],
+            [
+              "-",
+              "mate X1 P-",
+              "LI_NEG",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "module",
+          "sheet": "batteries"
+        },
+        {
+          "ref": "X21",
+          "value": "LiPo HEALTH PILOT OUT",
+          "pins": [
+            [
+              "1",
+              "mate X2.1",
+              "LI_OK_A",
+              "passive"
+            ],
+            [
+              "2",
+              "mate X2.2",
+              "LI_OK_B",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "module",
+          "sheet": "batteries"
+        }
+      ]
+    },
+    {
+      "name": "esp32-can",
+      "title": "03 / ESP32 DevKit V1 и CAN",
+      "notes": [
+        "U1 uses functional GPIO labels, NOT header ordinal numbers. For classic ESP32-WROOM DevKit V1.",
+        "ESP32 TWAI TX=GPIO21 -> SN65HVD230 D; RX=GPIO22 <- R. 3.3V logic. CAN 1Mbps.",
+        "Bus: controller [120R] -- short tap to motor L -- motor R [120R]. Exactly two terminators.",
+        "Project bench note: suspect CAN IN on one motor; use tested CAN OUT and external T harness."
+      ],
+      "parts": [
+        {
+          "ref": "U1",
+          "value": "ESP32 DevKit V1 / WROOM-32",
+          "pins": [
+            [
+              "VIN",
+              "5V / VIN",
+              "ESP_5V",
+              "passive"
+            ],
+            [
+              "3V3",
+              "3V3 output",
+              "3V3",
+              "passive"
+            ],
+            [
+              "GND",
+              "all GND pins",
+              "GND",
+              "passive"
+            ],
+            [
+              "GPIO21",
+              "IO21 CAN TX",
+              "CAN_TX",
+              "output"
+            ],
+            [
+              "GPIO22",
+              "IO22 CAN RX",
+              "CAN_RX",
+              "input"
+            ],
+            [
+              "GPIO25",
+              "IO25 WD heartbeat",
+              "HEARTBEAT",
+              "output"
+            ],
+            [
+              "GPIO26",
+              "IO26 permit",
+              "PERMIT",
+              "output"
+            ],
+            [
+              "GPIO4",
+              "IO4 K2 command",
+              "K2_CMD",
+              "output"
+            ],
+            [
+              "GPIO13",
+              "IO13 clutch command",
+              "CLUTCH_CMD",
+              "output"
+            ],
+            [
+              "GPIO14",
+              "IO14 K2 feedback",
+              "K2_FB",
+              "input"
+            ],
+            [
+              "GPIO36",
+              "IO36 safety feedback",
+              "SAFE_FB",
+              "input"
+            ],
+            [
+              "GPIO32",
+              "IO32 HX L data",
+              "HX_L_DATA",
+              "input"
+            ],
+            [
+              "GPIO33",
+              "IO33 HX L clock",
+              "HX_L_CLK",
+              "output"
+            ],
+            [
+              "GPIO34",
+              "IO34 HX R data",
+              "HX_R_DATA",
+              "input"
+            ],
+            [
+              "GPIO27",
+              "IO27 HX R clock",
+              "HX_R_CLK",
+              "output"
+            ],
+            [
+              "GPIO18",
+              "IO18 SPI clock",
+              "SPI_CLK",
+              "output"
+            ],
+            [
+              "GPIO23",
+              "IO23 SPI MOSI",
+              "SPI_MOSI",
+              "output"
+            ],
+            [
+              "GPIO19",
+              "IO19 SPI MISO",
+              "SPI_MISO",
+              "input"
+            ],
+            [
+              "GPIO16",
+              "IO16 encoder L CS",
+              "ENC_L_CS",
+              "output"
+            ],
+            [
+              "GPIO17",
+              "IO17 encoder R CS",
+              "ENC_R_CS",
+              "output"
+            ],
+            [
+              "GPIO35",
+              "IO35 pack ADC",
+              "VBAT_ADC",
+              "input"
+            ],
+            [
+              "GPIO39",
+              "IO39 motor bus ADC",
+              "VBUS_ADC",
+              "input"
+            ]
+          ],
+          "note": "Unused pins not drawn; do not apply 12-24V to VIN; GPIO numbers are silk-screen labels",
+          "kind": "module",
+          "sheet": "esp32-can"
+        },
+        {
+          "ref": "JP1",
+          "value": "RUN POWER LINK",
+          "pins": [
+            [
+              "1",
+              "1",
+              "5V",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "ESP_5V",
+              "passive"
+            ]
+          ],
+          "note": "Open before connecting ordinary USB; no simultaneous USB and VIN power",
+          "kind": "discrete",
+          "sheet": "esp32-can"
+        },
+        {
+          "ref": "U4",
+          "value": "SN65HVD230D",
+          "pins": [
+            [
+              "1",
+              "D / TX",
+              "CAN_TX",
+              "input"
+            ],
+            [
+              "4",
+              "R / RX",
+              "CAN_RX",
+              "output"
+            ],
+            [
+              "3",
+              "VCC",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "GND",
+              "GND",
+              "passive"
+            ],
+            [
+              "7",
+              "CANH",
+              "CAN_H",
+              "passive"
+            ],
+            [
+              "6",
+              "CANL",
+              "CAN_L",
+              "passive"
+            ],
+            [
+              "8",
+              "RS",
+              "GND",
+              "passive"
+            ],
+            [
+              "5",
+              "VREF",
+              null,
+              "passive"
+            ]
+          ],
+          "note": "RS grounded for high-speed mode; VREF not connected; no 5V TJA1050 substitution",
+          "kind": "discrete",
+          "sheet": "esp32-can"
+        },
+        {
+          "ref": "R4",
+          "value": "120R / controller end",
+          "pins": [
+            [
+              "1",
+              "1",
+              "CAN_H",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "CAN_L",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "esp32-can"
+        },
+        {
+          "ref": "R5",
+          "value": "120R / motor R end",
+          "pins": [
+            [
+              "1",
+              "1",
+              "CAN_H",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "CAN_L",
+              "passive"
+            ]
+          ],
+          "note": "Physically at far end, not next to R4",
+          "kind": "discrete",
+          "sheet": "esp32-can"
+        },
+        {
+          "ref": "C3",
+          "value": "100nF / U4",
+          "pins": [
+            [
+              "1",
+              "1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "esp32-can"
+        },
+        {
+          "ref": "C4",
+          "value": "10uF / CAN supply",
+          "pins": [
+            [
+              "1",
+              "1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "esp32-can"
+        },
+        {
+          "ref": "R6",
+          "value": "10k CAN TX pull-up",
+          "pins": [
+            [
+              "1",
+              "1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "CAN_TX",
+              "passive"
+            ]
+          ],
+          "note": "Recessive state during ESP32 boot",
+          "kind": "discrete",
+          "sheet": "esp32-can"
+        },
+        {
+          "ref": "D2",
+          "value": "CAN ESD / PESD2CAN",
+          "pins": [
+            [
+              "H",
+              "CAN H",
+              "CAN_H",
+              "passive"
+            ],
+            [
+              "L",
+              "CAN L",
+              "CAN_L",
+              "passive"
+            ],
+            [
+              "G",
+              "GND",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "Verify selected package pinout; place at external connector",
+          "kind": "module",
+          "sheet": "esp32-can"
+        },
+        {
+          "ref": "X3",
+          "value": "CAN HARNESS",
+          "pins": [
+            [
+              "1",
+              "CAN H",
+              "CAN_H",
+              "passive"
+            ],
+            [
+              "2",
+              "CAN L",
+              "CAN_L",
+              "passive"
+            ],
+            [
+              "3",
+              "reference GND",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "Twisted pair H/L, short stubs; motor supply returns use separate power wires",
+          "kind": "module",
+          "sheet": "esp32-can"
+        }
+      ]
+    },
+    {
+      "name": "safety",
+      "title": "04 / Аппаратное разрешение и контроль связи",
+      "notes": [
+        "SR1 is a REQUIRED selected safety-relay module: dual channel, monitored manual reset, EDM, no auto-reset.",
+        "SR1 terminal names below are FUNCTIONAL requirements, not a claimed pinout of a specific product.",
+        "WD output pulses on fault: SR1 must LATCH OFF; otherwise timeout can cause automatic re-energization.",
+        "S1 is latching E-stop 2NC; S2 is held-to-run 2NO. Open wire removes permission. No software bypass."
+      ],
+      "parts": [
+        {
+          "ref": "U6",
+          "value": "TPS3431 / 200ms watchdog",
+          "pins": [
+            [
+              "1",
+              "VDD",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "CWD",
+              "WD_TIME",
+              "passive"
+            ],
+            [
+              "3",
+              "EN",
+              "PERMIT",
+              "input"
+            ],
+            [
+              "4",
+              "GND",
+              "GND",
+              "passive"
+            ],
+            [
+              "5",
+              "SET1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "6",
+              "WDI",
+              "HEARTBEAT",
+              "input"
+            ],
+            [
+              "7",
+              "WDO_N",
+              "WD_OK",
+              "open_collector"
+            ],
+            [
+              "8",
+              "ENOUT",
+              "WD_OK",
+              "open_collector"
+            ],
+            [
+              "EP",
+              "thermal pad",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "WDO+ENOUT wired together; falling edge WDI each 50ms from healthy control task",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "R7",
+          "value": "10k / 200ms setting",
+          "pins": [
+            [
+              "1",
+              "1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "WD_TIME",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "R8",
+          "value": "10k WD pull-up",
+          "pins": [
+            [
+              "1",
+              "1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "WD_OK",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "R9",
+          "value": "10k PERMIT pull-down",
+          "pins": [
+            [
+              "1",
+              "1",
+              "PERMIT",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "R10",
+          "value": "10k WDI pull-down",
+          "pins": [
+            [
+              "1",
+              "1",
+              "HEARTBEAT",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "C5",
+          "value": "100nF / watchdog",
+          "pins": [
+            [
+              "1",
+              "1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "K3",
+          "value": "WATCHDOG RELAY 5V / 2NO",
+          "pins": [
+            [
+              "A1",
+              "coil +",
+              "5V",
+              "passive"
+            ],
+            [
+              "A2",
+              "coil -",
+              "WD_RELAY_LOW",
+              "passive"
+            ],
+            [
+              "13",
+              "NO contact 1",
+              "CH1_D",
+              "passive"
+            ],
+            [
+              "14",
+              "NO contact 1",
+              "CH1_RETURN",
+              "passive"
+            ],
+            [
+              "23",
+              "NO contact 2",
+              "CH2_C",
+              "passive"
+            ],
+            [
+              "24",
+              "NO contact 2",
+              "CH2_RETURN",
+              "passive"
+            ]
+          ],
+          "note": "2 independent dry NO contacts; coil <=100mA; contact positions not package pin numbers",
+          "kind": "module",
+          "sheet": "safety"
+        },
+        {
+          "ref": "Q1",
+          "value": "AO3400A",
+          "pins": [
+            [
+              "1",
+              "G",
+              "WD_GATE",
+              "passive"
+            ],
+            [
+              "2",
+              "S",
+              "GND",
+              "passive"
+            ],
+            [
+              "3",
+              "D",
+              "WD_RELAY_LOW",
+              "passive"
+            ]
+          ],
+          "note": "3.3V gate; drives only 5V K3 coil",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "R11",
+          "value": "100R / Q1 gate",
+          "pins": [
+            [
+              "1",
+              "1",
+              "WD_OK",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "WD_GATE",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "R12",
+          "value": "100k gate pull-down",
+          "pins": [
+            [
+              "1",
+              "1",
+              "WD_GATE",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "D3",
+          "value": "SS14 / K3 flyback",
+          "pins": [
+            [
+              "A",
+              "A",
+              "WD_RELAY_LOW",
+              "passive"
+            ],
+            [
+              "K",
+              "K",
+              "5V",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "SR1",
+          "value": "SAFETY RELAY / select module",
+          "pins": [
+            [
+              "A1",
+              "24V supply",
+              "24V",
+              "passive"
+            ],
+            [
+              "A2",
+              "return",
+              "GND",
+              "passive"
+            ],
+            [
+              "CH1+",
+              "channel 1 source",
+              "CH1_SOURCE",
+              "passive"
+            ],
+            [
+              "CH1-",
+              "channel 1 return",
+              "CH1_RETURN",
+              "passive"
+            ],
+            [
+              "CH2+",
+              "channel 2 source",
+              "CH2_SOURCE",
+              "passive"
+            ],
+            [
+              "CH2-",
+              "channel 2 return",
+              "CH2_RETURN",
+              "passive"
+            ],
+            [
+              "RST+",
+              "reset source",
+              "RESET_SOURCE",
+              "passive"
+            ],
+            [
+              "RST-",
+              "reset return",
+              "RESET_RETURN",
+              "passive"
+            ],
+            [
+              "EDM+",
+              "feedback source",
+              "EDM_START",
+              "passive"
+            ],
+            [
+              "EDM-",
+              "feedback return",
+              "EDM_END",
+              "passive"
+            ],
+            [
+              "13",
+              "NO output 1",
+              "24V",
+              "passive"
+            ],
+            [
+              "14",
+              "NO output 1",
+              "SAFE_STAGE",
+              "passive"
+            ],
+            [
+              "23",
+              "NO output 2",
+              "SAFE_STAGE",
+              "passive"
+            ],
+            [
+              "24",
+              "NO output 2",
+              "SAFE24",
+              "passive"
+            ],
+            [
+              "33",
+              "status dry NO",
+              "3V3",
+              "passive"
+            ],
+            [
+              "34",
+              "status dry NO",
+              "SAFE_FB",
+              "passive"
+            ]
+          ],
+          "note": "Monitored reset and contactor feedback mandatory; functional interface, manufacturer terminal mapping TBD",
+          "kind": "module",
+          "sheet": "safety"
+        },
+        {
+          "ref": "S1",
+          "value": "LATCHING E-STOP / 2NC",
+          "pins": [
+            [
+              "11",
+              "NC1",
+              "CH1_SOURCE",
+              "passive"
+            ],
+            [
+              "12",
+              "NC1",
+              "CH1_A",
+              "passive"
+            ],
+            [
+              "21",
+              "NC2",
+              "CH2_SOURCE",
+              "passive"
+            ],
+            [
+              "22",
+              "NC2",
+              "CH2_A",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "module",
+          "sheet": "safety"
+        },
+        {
+          "ref": "S2",
+          "value": "HELD-TO-RUN / 2NO",
+          "pins": [
+            [
+              "13",
+              "NO1",
+              "CH1_A",
+              "passive"
+            ],
+            [
+              "14",
+              "NO1",
+              "CH1_B",
+              "passive"
+            ],
+            [
+              "23",
+              "NO2",
+              "CH2_A",
+              "passive"
+            ],
+            [
+              "24",
+              "NO2",
+              "CH2_C",
+              "passive"
+            ]
+          ],
+          "note": "Release or cable break disables both channels",
+          "kind": "module",
+          "sheet": "safety"
+        },
+        {
+          "ref": "X2",
+          "value": "BATTERY HEALTH PILOT",
+          "pins": [
+            [
+              "1",
+              "to selected monitor OK1",
+              "CH1_B",
+              "passive"
+            ],
+            [
+              "2",
+              "from monitor OK2",
+              "CH1_D",
+              "passive"
+            ]
+          ],
+          "note": "No adapter/monitor -> open -> no arm; do not fit permanent jumper",
+          "kind": "module",
+          "sheet": "safety"
+        },
+        {
+          "ref": "S3",
+          "value": "MANUAL RESET / momentary NO",
+          "pins": [
+            [
+              "1",
+              "1",
+              "RESET_SOURCE",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "RESET_RETURN",
+              "passive"
+            ]
+          ],
+          "note": "Monitored by SR1; held reset must not auto-restart",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "R13",
+          "value": "10k SAFE_FB pull-down",
+          "pins": [
+            [
+              "1",
+              "1",
+              "SAFE_FB",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "R14",
+          "value": "10k K2_FB pull-down",
+          "pins": [
+            [
+              "1",
+              "1",
+              "K2_FB",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "D4",
+          "value": "SS54 / K1 coil flyback",
+          "pins": [
+            [
+              "A",
+              "A",
+              "GND",
+              "passive"
+            ],
+            [
+              "K",
+              "K",
+              "K1_PLUS",
+              "passive"
+            ]
+          ],
+          "note": "Local K1 flyback, isolated from clutch supply by D8",
+          "kind": "discrete",
+          "sheet": "safety"
+        },
+        {
+          "ref": "D8",
+          "value": "SS510 / coil isolation",
+          "pins": [
+            [
+              "A",
+              "A",
+              "SAFE24",
+              "passive"
+            ],
+            [
+              "K",
+              "K",
+              "K1_PLUS",
+              "passive"
+            ]
+          ],
+          "note": "100V diode prevents D4 slowing clutch release",
+          "kind": "discrete",
+          "sheet": "safety"
+        }
+      ]
+    },
+    {
+      "name": "coil-drivers",
+      "title": "05 / Ключи контактора и муфт",
+      "notes": [
+        "Coils fed by SAFE24 only. Hardware emergency chain cuts coil power even if a GPIO stays high.",
+        "IRL540N gates driven at 5V via AHCT buffers. Do not rely on unspecified 3.3V MOSFET conduction.",
+        "SMBJ33CA are bidirectional coil clamps. Coil energy, repetition and peak VDS require bench validation.",
+        "Normally DISENGAGED clutches: unpowered -> drum released. Their mechanical function is not provided by electronics."
+      ],
+      "parts": [
+        {
+          "ref": "U7",
+          "value": "SN74AHCT1G125",
+          "pins": [
+            [
+              "1",
+              "OE_N",
+              "GND",
+              "passive"
+            ],
+            [
+              "2",
+              "A",
+              "K2_CMD",
+              "input"
+            ],
+            [
+              "3",
+              "GND",
+              "GND",
+              "passive"
+            ],
+            [
+              "4",
+              "Y",
+              "GATE5_0",
+              "output"
+            ],
+            [
+              "5",
+              "VCC",
+              "5V",
+              "passive"
+            ]
+          ],
+          "note": "K2 gate driver",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "R15",
+          "value": "100R gate",
+          "pins": [
+            [
+              "1",
+              "1",
+              "GATE5_0",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "MOS_GATE_0",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "R16",
+          "value": "10k gate pull-down",
+          "pins": [
+            [
+              "1",
+              "1",
+              "MOS_GATE_0",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "R17",
+          "value": "10k command pull-down",
+          "pins": [
+            [
+              "1",
+              "1",
+              "K2_CMD",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "Q2",
+          "value": "IRL540N / 100V",
+          "pins": [
+            [
+              "1",
+              "G",
+              "MOS_GATE_0",
+              "passive"
+            ],
+            [
+              "2",
+              "D / tab",
+              "K2_LOW",
+              "passive"
+            ],
+            [
+              "3",
+              "S",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "K2 low-side switch; verify thermal design",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "C6",
+          "value": "100nF / buffer",
+          "pins": [
+            [
+              "1",
+              "1",
+              "5V",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "U8",
+          "value": "SN74AHCT1G125",
+          "pins": [
+            [
+              "1",
+              "OE_N",
+              "GND",
+              "passive"
+            ],
+            [
+              "2",
+              "A",
+              "CLUTCH_CMD",
+              "input"
+            ],
+            [
+              "3",
+              "GND",
+              "GND",
+              "passive"
+            ],
+            [
+              "4",
+              "Y",
+              "GATE5_1",
+              "output"
+            ],
+            [
+              "5",
+              "VCC",
+              "5V",
+              "passive"
+            ]
+          ],
+          "note": "CL1+CL2 gate driver",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "R18",
+          "value": "100R gate",
+          "pins": [
+            [
+              "1",
+              "1",
+              "GATE5_1",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "MOS_GATE_1",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "R19",
+          "value": "10k gate pull-down",
+          "pins": [
+            [
+              "1",
+              "1",
+              "MOS_GATE_1",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "R20",
+          "value": "10k command pull-down",
+          "pins": [
+            [
+              "1",
+              "1",
+              "CLUTCH_CMD",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "Q3",
+          "value": "IRL540N / 100V",
+          "pins": [
+            [
+              "1",
+              "G",
+              "MOS_GATE_1",
+              "passive"
+            ],
+            [
+              "2",
+              "D / tab",
+              "CLUTCH_LOW",
+              "passive"
+            ],
+            [
+              "3",
+              "S",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "CL1+CL2 low-side switch; verify thermal design",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "C7",
+          "value": "100nF / buffer",
+          "pins": [
+            [
+              "1",
+              "1",
+              "5V",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "D5",
+          "value": "SMBJ33CA / K2 coil",
+          "pins": [
+            [
+              "1",
+              "1",
+              "SAFE24",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "K2_LOW",
+              "passive"
+            ]
+          ],
+          "note": "Bidirectional TVS, at coil terminals",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "F6",
+          "value": "2A / clutch branch",
+          "pins": [
+            [
+              "1",
+              "1",
+              "SAFE24",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "CLUTCH_PLUS",
+              "passive"
+            ]
+          ],
+          "note": "Initial value; select from actual coil current",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "CL1",
+          "value": "LEFT RELEASE CLUTCH",
+          "pins": [
+            [
+              "+",
+              "24V coil +",
+              "CLUTCH_PLUS",
+              "passive"
+            ],
+            [
+              "-",
+              "coil -",
+              "CLUTCH_LOW",
+              "passive"
+            ]
+          ],
+          "note": "Not selected: normally disengaged, power-to-engage",
+          "kind": "module",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "CL2",
+          "value": "RIGHT RELEASE CLUTCH",
+          "pins": [
+            [
+              "+",
+              "24V coil +",
+              "CLUTCH_PLUS",
+              "passive"
+            ],
+            [
+              "-",
+              "coil -",
+              "CLUTCH_LOW",
+              "passive"
+            ]
+          ],
+          "note": "Both controlled together; independent mechanical manual release retained",
+          "kind": "module",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "D6",
+          "value": "SMBJ33CA / CL1",
+          "pins": [
+            [
+              "1",
+              "1",
+              "CLUTCH_PLUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "CLUTCH_LOW",
+              "passive"
+            ]
+          ],
+          "note": "At left coil; do not replace with slow diode without release timing check",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        },
+        {
+          "ref": "D7",
+          "value": "SMBJ33CA / CL2",
+          "pins": [
+            [
+              "1",
+              "1",
+              "CLUTCH_PLUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "CLUTCH_LOW",
+              "passive"
+            ]
+          ],
+          "note": "At right coil",
+          "kind": "discrete",
+          "sheet": "coil-drivers"
+        }
+      ]
+    },
+    {
+      "name": "sensors",
+      "title": "06 / Датчики натяжения, положения и напряжения",
+      "notes": [
+        "HX711 modules are a low-cost BENCH option, set RATE=80SPS. Not a 200Hz force-feedback sensor.",
+        "SparkFun HX711: analog VCC=5V, digital VDD=3V3. Single-VCC clones must be checked for 3.3V output levels.",
+        "AS5048A SPI modules must be 3.3V-compatible. Encoder is on the drum AFTER the release clutch.",
+        "Voltage dividers are for this 24V/6S design only; validate ADC calibration and transients before use."
+      ],
+      "parts": [
+        {
+          "ref": "U9",
+          "value": "HX711 module L",
+          "pins": [
+            [
+              "VCC",
+              "analog supply",
+              "5V",
+              "passive"
+            ],
+            [
+              "VDD",
+              "digital supply",
+              "3V3",
+              "passive"
+            ],
+            [
+              "GND",
+              "GND",
+              "GND",
+              "passive"
+            ],
+            [
+              "DAT",
+              "data",
+              "HX_L_DATA",
+              "output"
+            ],
+            [
+              "CLK",
+              "clock",
+              "HX_L_CLK",
+              "input"
+            ],
+            [
+              "E+",
+              "bridge excitation +",
+              "EXC_L",
+              "passive"
+            ],
+            [
+              "E-",
+              "bridge excitation -",
+              "GND",
+              "passive"
+            ],
+            [
+              "A+",
+              "signal +",
+              "FORCE_L_P",
+              "passive"
+            ],
+            [
+              "A-",
+              "signal -",
+              "FORCE_L_N",
+              "passive"
+            ]
+          ],
+          "note": "Reference SparkFun SEN-13879; RATE=80SPS; bridge E+ from module, not directly 5V",
+          "kind": "module",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "LC1",
+          "value": "LOAD CELL L",
+          "pins": [
+            [
+              "E+",
+              "excitation +",
+              "EXC_L",
+              "passive"
+            ],
+            [
+              "E-",
+              "excitation -",
+              "GND",
+              "passive"
+            ],
+            [
+              "S+",
+              "signal +",
+              "FORCE_L_P",
+              "passive"
+            ],
+            [
+              "S-",
+              "signal -",
+              "FORCE_L_N",
+              "passive"
+            ]
+          ],
+          "note": "Range and installation pending force limits; no guessed wire colours",
+          "kind": "module",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "U12",
+          "value": "AS5048A module L",
+          "pins": [
+            [
+              "VCC",
+              "3.3V",
+              "3V3",
+              "passive"
+            ],
+            [
+              "GND",
+              "GND",
+              "GND",
+              "passive"
+            ],
+            [
+              "CLK",
+              "SPI clock",
+              "SPI_CLK",
+              "input"
+            ],
+            [
+              "MOSI",
+              "SPI MOSI",
+              "SPI_MOSI",
+              "input"
+            ],
+            [
+              "MISO",
+              "SPI MISO",
+              "SPI_MISO",
+              "tri_state"
+            ],
+            [
+              "CS",
+              "chip select",
+              "ENC_L_CS",
+              "input"
+            ]
+          ],
+          "note": "Verify breakout voltage mode and magnet alignment",
+          "kind": "module",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "U11",
+          "value": "HX711 module R",
+          "pins": [
+            [
+              "VCC",
+              "analog supply",
+              "5V",
+              "passive"
+            ],
+            [
+              "VDD",
+              "digital supply",
+              "3V3",
+              "passive"
+            ],
+            [
+              "GND",
+              "GND",
+              "GND",
+              "passive"
+            ],
+            [
+              "DAT",
+              "data",
+              "HX_R_DATA",
+              "output"
+            ],
+            [
+              "CLK",
+              "clock",
+              "HX_R_CLK",
+              "input"
+            ],
+            [
+              "E+",
+              "bridge excitation +",
+              "EXC_R",
+              "passive"
+            ],
+            [
+              "E-",
+              "bridge excitation -",
+              "GND",
+              "passive"
+            ],
+            [
+              "A+",
+              "signal +",
+              "FORCE_R_P",
+              "passive"
+            ],
+            [
+              "A-",
+              "signal -",
+              "FORCE_R_N",
+              "passive"
+            ]
+          ],
+          "note": "Reference SparkFun SEN-13879; RATE=80SPS; bridge E+ from module, not directly 5V",
+          "kind": "module",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "LC2",
+          "value": "LOAD CELL R",
+          "pins": [
+            [
+              "E+",
+              "excitation +",
+              "EXC_R",
+              "passive"
+            ],
+            [
+              "E-",
+              "excitation -",
+              "GND",
+              "passive"
+            ],
+            [
+              "S+",
+              "signal +",
+              "FORCE_R_P",
+              "passive"
+            ],
+            [
+              "S-",
+              "signal -",
+              "FORCE_R_N",
+              "passive"
+            ]
+          ],
+          "note": "Range and installation pending force limits; no guessed wire colours",
+          "kind": "module",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "U13",
+          "value": "AS5048A module R",
+          "pins": [
+            [
+              "VCC",
+              "3.3V",
+              "3V3",
+              "passive"
+            ],
+            [
+              "GND",
+              "GND",
+              "GND",
+              "passive"
+            ],
+            [
+              "CLK",
+              "SPI clock",
+              "SPI_CLK",
+              "input"
+            ],
+            [
+              "MOSI",
+              "SPI MOSI",
+              "SPI_MOSI",
+              "input"
+            ],
+            [
+              "MISO",
+              "SPI MISO",
+              "SPI_MISO",
+              "tri_state"
+            ],
+            [
+              "CS",
+              "chip select",
+              "ENC_R_CS",
+              "input"
+            ]
+          ],
+          "note": "Verify breakout voltage mode and magnet alignment",
+          "kind": "module",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "R21",
+          "value": "10k encoder L CS pull-up",
+          "pins": [
+            [
+              "1",
+              "1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "ENC_L_CS",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "R22",
+          "value": "10k encoder R CS pull-up",
+          "pins": [
+            [
+              "1",
+              "1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "ENC_R_CS",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "R23",
+          "value": "100k 1% upper",
+          "pins": [
+            [
+              "1",
+              "1",
+              "PACK_SW",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "VDIV_0",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "R24",
+          "value": "10k 1% lower",
+          "pins": [
+            [
+              "1",
+              "1",
+              "VDIV_0",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "R25",
+          "value": "1k ADC series",
+          "pins": [
+            [
+              "1",
+              "1",
+              "VDIV_0",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "VBAT_ADC",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "C8",
+          "value": "100nF ADC filter",
+          "pins": [
+            [
+              "1",
+              "1",
+              "VBAT_ADC",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "R26",
+          "value": "100k 1% upper",
+          "pins": [
+            [
+              "1",
+              "1",
+              "MOTOR_BUS",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "VDIV_1",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "R27",
+          "value": "10k 1% lower",
+          "pins": [
+            [
+              "1",
+              "1",
+              "VDIV_1",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "R28",
+          "value": "1k ADC series",
+          "pins": [
+            [
+              "1",
+              "1",
+              "VDIV_1",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "VBUS_ADC",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "C9",
+          "value": "100nF ADC filter",
+          "pins": [
+            [
+              "1",
+              "1",
+              "VBUS_ADC",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        },
+        {
+          "ref": "C10",
+          "value": "10uF / sensor rail",
+          "pins": [
+            [
+              "1",
+              "1",
+              "3V3",
+              "passive"
+            ],
+            [
+              "2",
+              "2",
+              "GND",
+              "passive"
+            ]
+          ],
+          "note": "",
+          "kind": "discrete",
+          "sheet": "sensors"
+        }
+      ]
+    }
+  ],
+  "gpio": {
+    "21": [
+      "CAN TX",
+      "CAN_TX",
+      "output"
+    ],
+    "22": [
+      "CAN RX",
+      "CAN_RX",
+      "input"
+    ],
+    "25": [
+      "WD heartbeat",
+      "HEARTBEAT",
+      "output"
+    ],
+    "26": [
+      "permit",
+      "PERMIT",
+      "output"
+    ],
+    "4": [
+      "K2 command",
+      "K2_CMD",
+      "output"
+    ],
+    "13": [
+      "clutch command",
+      "CLUTCH_CMD",
+      "output"
+    ],
+    "14": [
+      "K2 feedback",
+      "K2_FB",
+      "input"
+    ],
+    "36": [
+      "safety feedback",
+      "SAFE_FB",
+      "input"
+    ],
+    "32": [
+      "HX L data",
+      "HX_L_DATA",
+      "input"
+    ],
+    "33": [
+      "HX L clock",
+      "HX_L_CLK",
+      "output"
+    ],
+    "34": [
+      "HX R data",
+      "HX_R_DATA",
+      "input"
+    ],
+    "27": [
+      "HX R clock",
+      "HX_R_CLK",
+      "output"
+    ],
+    "18": [
+      "SPI clock",
+      "SPI_CLK",
+      "output"
+    ],
+    "23": [
+      "SPI MOSI",
+      "SPI_MOSI",
+      "output"
+    ],
+    "19": [
+      "SPI MISO",
+      "SPI_MISO",
+      "input"
+    ],
+    "16": [
+      "encoder L CS",
+      "ENC_L_CS",
+      "output"
+    ],
+    "17": [
+      "encoder R CS",
+      "ENC_R_CS",
+      "output"
+    ],
+    "35": [
+      "pack ADC",
+      "VBAT_ADC",
+      "input"
+    ],
+    "39": [
+      "motor bus ADC",
+      "VBUS_ADC",
+      "input"
+    ]
+  }
+}

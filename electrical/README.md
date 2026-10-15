@@ -4,6 +4,13 @@
 жгуты. Инструмент: KiCad 8 или новее (предпочтительно) либо EasyEDA, правила
 в [CONTRIBUTING.md](../CONTRIBUTING.md#среда-разработки).
 
+Добавлена [схема соединений E1](control-e1.md) для двух AK80-64, ESP32 DevKit V1
+и двух сменных аккумуляторных комплектов: 2 × HR5.8-12 либо 2 × Turnigy 3S.
+Открыть [общую схему PDF](drawings/kulager-control-e1-overview.pdf),
+[шесть листов KiCad в PDF](drawings/kulager-control-e1-schematic.pdf) или
+[проект KiCad 9](kicad/kulager-control-e1/kulager-control-e1.kicad_pro).
+Это схема для проверки; выбор части защитных модулей и печатная плата не завершены.
+
 | Папка | Содержимое |
 |---|---|
 | `kicad/` | проект KiCad: схема (`.kicad_sch`) и плата (`.kicad_pcb`) |

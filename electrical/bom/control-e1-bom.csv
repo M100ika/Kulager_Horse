@@ -1,0 +1,100 @@
+reference,description,quantity,note
+X1,POWER INPUT / one adapter,1,Keyed connector >=40A DC; never connect both adapters
+F1,30A DC fuse,1,At pack outlet; verify DC interrupt capacity
+S0,MAIN DISCONNECT >=40A DC,1,"Service disconnect, not a GPIO command"
+D1,STPS60100CT / reverse-current block,1,Anodes parallel; heatsink; verify losses at measured current
+K1,DC ISOLATION CONTACTOR,1,>=60VDC / >=40A; 24V coil; verified mirror auxiliary
+R1,100R / 25W pulse-rated,1,Precharge; validate bus capacitance and pulse energy
+K2,PRECHARGE BYPASS CONTACTOR,1,>=60VDC / >=40A; 24V coil; separate NC+NO feedback
+F2,15A DC / motor L,1,
+F3,15A DC / motor R,1,
+M1,CubeMars AK80-64 Kv80 L,1,Functional terminals: verify actual plug pin order; IDs 4 and 5 proposed
+M2,CubeMars AK80-64 Kv80 R,1,Functional terminals: verify actual plug pin order; IDs 4 and 5 proposed
+C1,1000uF / 63V low ESR,1,Bulk at distribution; add driver input capacitance
+R3,2k2 / 2W bleeder,1,Residual charge remains after K1 opens
+U5,BRAKE CHOPPER / REQUIRED,1,"Autonomous, powered by bus; ON ~30V, OFF ~28V; >=60V/5A; NOT SELECTED"
+R2,10R / 150W brake resistor,1,"~90W at 30V; pulse energy, cooling and chopper MUST be validated"
+F4,2A DC / logic,1,
+U2,5V BUCK / D36V50F5,1,Pololu #4091; 5.5-50V input; output current thermally limited
+F5,5A DC / actuators,1,
+U3,24V REGULATED AUX,1,"Buck-boost reference DDR-60G-24, 9-36V in, 24V/2.5A; coil budget <=60W"
+C2,470uF / 10V,1,
+BT1,HR5.8-12 / lower 12V,1,Capacity and charge limits: confirm manufacturer and case label
+F10,30A near BT1 +,1,
+BT2,HR5.8-12 / upper 12V,1,
+F11,30A near BT2 +,1,
+U10,2x12V BATTERY MONITOR,1,Monitor BOTH 12V blocks; isolated dry contact closed only while healthy; NOT SELECTED
+X10,PB POWER ADAPTER OUT,1,Only one adapter can be fitted
+X11,PB HEALTH PILOT OUT,1,
+BT3,Turnigy 3S 5000mAh / lower,1,11.1V nominal /12.6V full; use JST-XH taps only for monitoring
+F20,30A near BT3 +,1,
+BT4,Turnigy 3S 5000mAh / upper,1,
+F21,30A near BT4 +,1,
+U20,6S LiPo BMS + cell monitor,1,"4.20V/cell LiPo, >=30A continuous, per-cell UV/OV/temperature; dry contact may need separate monitor; NOT SELECTED"
+X20,LiPo POWER ADAPTER OUT,1,
+X21,LiPo HEALTH PILOT OUT,1,
+U1,ESP32 DevKit V1 / WROOM-32,1,Unused pins not drawn; do not apply 12-24V to VIN; GPIO numbers are silk-screen labels
+JP1,RUN POWER LINK,1,Open before connecting ordinary USB; no simultaneous USB and VIN power
+U4,SN65HVD230D,1,RS grounded for high-speed mode; VREF not connected; no 5V TJA1050 substitution
+R4,120R / controller end,1,
+R5,120R / motor R end,1,"Physically at far end, not next to R4"
+C3,100nF / U4,1,
+C4,10uF / CAN supply,1,
+R6,10k CAN TX pull-up,1,Recessive state during ESP32 boot
+D2,CAN ESD / PESD2CAN,1,Verify selected package pinout; place at external connector
+X3,CAN HARNESS,1,"Twisted pair H/L, short stubs; motor supply returns use separate power wires"
+U6,TPS3431 / 200ms watchdog,1,WDO+ENOUT wired together; falling edge WDI each 50ms from healthy control task
+R7,10k / 200ms setting,1,
+R8,10k WD pull-up,1,
+R9,10k PERMIT pull-down,1,
+R10,10k WDI pull-down,1,
+C5,100nF / watchdog,1,
+K3,WATCHDOG RELAY 5V / 2NO,1,2 independent dry NO contacts; coil <=100mA; contact positions not package pin numbers
+Q1,AO3400A,1,3.3V gate; drives only 5V K3 coil
+R11,100R / Q1 gate,1,
+R12,100k gate pull-down,1,
+D3,SS14 / K3 flyback,1,
+SR1,SAFETY RELAY / select module,1,"Monitored reset and contactor feedback mandatory; functional interface, manufacturer terminal mapping TBD"
+S1,LATCHING E-STOP / 2NC,1,
+S2,HELD-TO-RUN / 2NO,1,Release or cable break disables both channels
+X2,BATTERY HEALTH PILOT,1,No adapter/monitor -> open -> no arm; do not fit permanent jumper
+S3,MANUAL RESET / momentary NO,1,Monitored by SR1; held reset must not auto-restart
+R13,10k SAFE_FB pull-down,1,
+R14,10k K2_FB pull-down,1,
+D4,SS54 / K1 coil flyback,1,"Local K1 flyback, isolated from clutch supply by D8"
+D8,SS510 / coil isolation,1,100V diode prevents D4 slowing clutch release
+U7,SN74AHCT1G125,1,K2 gate driver
+R15,100R gate,1,
+R16,10k gate pull-down,1,
+R17,10k command pull-down,1,
+Q2,IRL540N / 100V,1,K2 low-side switch; verify thermal design
+C6,100nF / buffer,1,
+U8,SN74AHCT1G125,1,CL1+CL2 gate driver
+R18,100R gate,1,
+R19,10k gate pull-down,1,
+R20,10k command pull-down,1,
+Q3,IRL540N / 100V,1,CL1+CL2 low-side switch; verify thermal design
+C7,100nF / buffer,1,
+D5,SMBJ33CA / K2 coil,1,"Bidirectional TVS, at coil terminals"
+F6,2A / clutch branch,1,Initial value; select from actual coil current
+CL1,LEFT RELEASE CLUTCH,1,"Not selected: normally disengaged, power-to-engage"
+CL2,RIGHT RELEASE CLUTCH,1,Both controlled together; independent mechanical manual release retained
+D6,SMBJ33CA / CL1,1,At left coil; do not replace with slow diode without release timing check
+D7,SMBJ33CA / CL2,1,At right coil
+U9,HX711 module L,1,"Reference SparkFun SEN-13879; RATE=80SPS; bridge E+ from module, not directly 5V"
+LC1,LOAD CELL L,1,Range and installation pending force limits; no guessed wire colours
+U12,AS5048A module L,1,Verify breakout voltage mode and magnet alignment
+U11,HX711 module R,1,"Reference SparkFun SEN-13879; RATE=80SPS; bridge E+ from module, not directly 5V"
+LC2,LOAD CELL R,1,Range and installation pending force limits; no guessed wire colours
+U13,AS5048A module R,1,Verify breakout voltage mode and magnet alignment
+R21,10k encoder L CS pull-up,1,
+R22,10k encoder R CS pull-up,1,
+R23,100k 1% upper,1,
+R24,10k 1% lower,1,
+R25,1k ADC series,1,
+C8,100nF ADC filter,1,
+R26,100k 1% upper,1,
+R27,10k 1% lower,1,
+R28,1k ADC series,1,
+C9,100nF ADC filter,1,
+C10,10uF / sensor rail,1,

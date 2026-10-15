@@ -1,0 +1,328 @@
+sheet,reference,component,terminal,function,net,electrical_type
+power,X1,POWER INPUT / one adapter,P+,PACK +,PACK_RAW,passive
+power,X1,POWER INPUT / one adapter,P-,PACK -,GND,passive
+power,F1,30A DC fuse,1,1,PACK_RAW,passive
+power,F1,30A DC fuse,2,2,PACK_FUSED,passive
+power,S0,MAIN DISCONNECT >=40A DC,1,1,PACK_FUSED,passive
+power,S0,MAIN DISCONNECT >=40A DC,2,2,PACK_SW,passive
+power,D1,STPS60100CT / reverse-current block,1,A1,PACK_SW,passive
+power,D1,STPS60100CT / reverse-current block,3,A2,PACK_SW,passive
+power,D1,STPS60100CT / reverse-current block,2,K / tab,PACK_FEED,passive
+power,K1,DC ISOLATION CONTACTOR,1,NO in,PACK_FEED,passive
+power,K1,DC ISOLATION CONTACTOR,2,NO out,PRECHARGE_IN,passive
+power,K1,DC ISOLATION CONTACTOR,A1,24V coil +,K1_PLUS,passive
+power,K1,DC ISOLATION CONTACTOR,A2,coil -,GND,passive
+power,K1,DC ISOLATION CONTACTOR,21,mirror NC,EDM_START,passive
+power,K1,DC ISOLATION CONTACTOR,22,mirror NC,EDM_MID,passive
+power,R1,100R / 25W pulse-rated,1,1,PRECHARGE_IN,passive
+power,R1,100R / 25W pulse-rated,2,2,MOTOR_BUS,passive
+power,K2,PRECHARGE BYPASS CONTACTOR,1,NO in,PRECHARGE_IN,passive
+power,K2,PRECHARGE BYPASS CONTACTOR,2,NO out,MOTOR_BUS,passive
+power,K2,PRECHARGE BYPASS CONTACTOR,A1,24V coil +,SAFE24,passive
+power,K2,PRECHARGE BYPASS CONTACTOR,A2,coil -,K2_LOW,passive
+power,K2,PRECHARGE BYPASS CONTACTOR,21,mirror NC,EDM_MID,passive
+power,K2,PRECHARGE BYPASS CONTACTOR,22,mirror NC,EDM_END,passive
+power,K2,PRECHARGE BYPASS CONTACTOR,13,isolated NO,3V3,passive
+power,K2,PRECHARGE BYPASS CONTACTOR,14,NO feedback,K2_FB,passive
+power,F2,15A DC / motor L,1,1,MOTOR_BUS,passive
+power,F2,15A DC / motor L,2,2,MOTOR_L_PLUS,passive
+power,F3,15A DC / motor R,1,1,MOTOR_BUS,passive
+power,F3,15A DC / motor R,2,2,MOTOR_R_PLUS,passive
+power,M1,CubeMars AK80-64 Kv80 L,P+,DC +,MOTOR_L_PLUS,passive
+power,M1,CubeMars AK80-64 Kv80 L,P-,DC -,GND,passive
+power,M1,CubeMars AK80-64 Kv80 L,H,CAN H,CAN_H,passive
+power,M1,CubeMars AK80-64 Kv80 L,L,CAN L,CAN_L,passive
+power,M1,CubeMars AK80-64 Kv80 L,REF,CAN reference,GND,passive
+power,M2,CubeMars AK80-64 Kv80 R,P+,DC +,MOTOR_R_PLUS,passive
+power,M2,CubeMars AK80-64 Kv80 R,P-,DC -,GND,passive
+power,M2,CubeMars AK80-64 Kv80 R,H,CAN H,CAN_H,passive
+power,M2,CubeMars AK80-64 Kv80 R,L,CAN L,CAN_L,passive
+power,M2,CubeMars AK80-64 Kv80 R,REF,CAN reference,GND,passive
+power,C1,1000uF / 63V low ESR,+,+,MOTOR_BUS,passive
+power,C1,1000uF / 63V low ESR,-,-,GND,passive
+power,R3,2k2 / 2W bleeder,1,1,MOTOR_BUS,passive
+power,R3,2k2 / 2W bleeder,2,2,GND,passive
+power,U5,BRAKE CHOPPER / REQUIRED,DC+,bus +,MOTOR_BUS,passive
+power,U5,BRAKE CHOPPER / REQUIRED,DC-,bus -,GND,passive
+power,U5,BRAKE CHOPPER / REQUIRED,BR,switched resistor,BRAKE_LOW,passive
+power,R2,10R / 150W brake resistor,1,1,MOTOR_BUS,passive
+power,R2,10R / 150W brake resistor,2,2,BRAKE_LOW,passive
+power,F4,2A DC / logic,1,1,PACK_SW,passive
+power,F4,2A DC / logic,2,2,LOGIC_IN,passive
+power,U2,5V BUCK / D36V50F5,VIN,input,LOGIC_IN,passive
+power,U2,5V BUCK / D36V50F5,GND,return,GND,passive
+power,U2,5V BUCK / D36V50F5,VOUT,5V output,5V,passive
+power,F5,5A DC / actuators,1,1,PACK_SW,passive
+power,F5,5A DC / actuators,2,2,AUX_IN,passive
+power,U3,24V REGULATED AUX,VIN+,input +,AUX_IN,passive
+power,U3,24V REGULATED AUX,VIN-,input -,GND,passive
+power,U3,24V REGULATED AUX,VOUT+,24V output,24V,passive
+power,U3,24V REGULATED AUX,VOUT-,output return,GND,passive
+power,C2,470uF / 10V,1,1,5V,passive
+power,C2,470uF / 10V,2,2,GND,passive
+batteries,BT1,HR5.8-12 / lower 12V,-,negative,PB_NEG,passive
+batteries,BT1,HR5.8-12 / lower 12V,+,positive,PB_LOW_PLUS,passive
+batteries,F10,30A near BT1 +,1,1,PB_LOW_PLUS,passive
+batteries,F10,30A near BT1 +,2,2,PB_MID,passive
+batteries,BT2,HR5.8-12 / upper 12V,-,negative,PB_MID,passive
+batteries,BT2,HR5.8-12 / upper 12V,+,positive,PB_HIGH_PLUS,passive
+batteries,F11,30A near BT2 +,1,1,PB_HIGH_PLUS,passive
+batteries,F11,30A near BT2 +,2,2,PB_POS,passive
+batteries,U10,2x12V BATTERY MONITOR,0,lower -,PB_NEG,passive
+batteries,U10,2x12V BATTERY MONITOR,MID,midpoint,PB_MID,passive
+batteries,U10,2x12V BATTERY MONITOR,24,upper +,PB_POS,passive
+batteries,U10,2x12V BATTERY MONITOR,OK1,healthy NO contact,PB_OK_A,passive
+batteries,U10,2x12V BATTERY MONITOR,OK2,healthy NO contact,PB_OK_B,passive
+batteries,X10,PB POWER ADAPTER OUT,+,mate X1 P+,PB_POS,passive
+batteries,X10,PB POWER ADAPTER OUT,-,mate X1 P-,PB_NEG,passive
+batteries,X11,PB HEALTH PILOT OUT,1,mate X2.1,PB_OK_A,passive
+batteries,X11,PB HEALTH PILOT OUT,2,mate X2.2,PB_OK_B,passive
+batteries,BT3,Turnigy 3S 5000mAh / lower,-,negative / B0,LI_B0,passive
+batteries,BT3,Turnigy 3S 5000mAh / lower,C1,cell 1 tap,LI_B1,passive
+batteries,BT3,Turnigy 3S 5000mAh / lower,C2,cell 2 tap,LI_B2,passive
+batteries,BT3,Turnigy 3S 5000mAh / lower,+,positive / B3,LI_LOW_PLUS,passive
+batteries,F20,30A near BT3 +,1,1,LI_LOW_PLUS,passive
+batteries,F20,30A near BT3 +,2,2,LI_B3,passive
+batteries,BT4,Turnigy 3S 5000mAh / upper,-,negative / B3,LI_B3,passive
+batteries,BT4,Turnigy 3S 5000mAh / upper,C1,cell 4 tap,LI_B4,passive
+batteries,BT4,Turnigy 3S 5000mAh / upper,C2,cell 5 tap,LI_B5,passive
+batteries,BT4,Turnigy 3S 5000mAh / upper,+,positive / B6,LI_HIGH_PLUS,passive
+batteries,F21,30A near BT4 +,1,1,LI_HIGH_PLUS,passive
+batteries,F21,30A near BT4 +,2,2,LI_B6,passive
+batteries,U20,6S LiPo BMS + cell monitor,B0,cell tap 0,LI_B0,passive
+batteries,U20,6S LiPo BMS + cell monitor,B1,cell tap 1,LI_B1,passive
+batteries,U20,6S LiPo BMS + cell monitor,B2,cell tap 2,LI_B2,passive
+batteries,U20,6S LiPo BMS + cell monitor,B3,cell tap 3,LI_B3,passive
+batteries,U20,6S LiPo BMS + cell monitor,B4,cell tap 4,LI_B4,passive
+batteries,U20,6S LiPo BMS + cell monitor,B5,cell tap 5,LI_B5,passive
+batteries,U20,6S LiPo BMS + cell monitor,B6,cell tap 6,LI_B6,passive
+batteries,U20,6S LiPo BMS + cell monitor,P+,protected +,LI_POS,passive
+batteries,U20,6S LiPo BMS + cell monitor,P-,protected -,LI_NEG,passive
+batteries,U20,6S LiPo BMS + cell monitor,OK1,healthy NO contact,LI_OK_A,passive
+batteries,U20,6S LiPo BMS + cell monitor,OK2,healthy NO contact,LI_OK_B,passive
+batteries,X20,LiPo POWER ADAPTER OUT,+,mate X1 P+,LI_POS,passive
+batteries,X20,LiPo POWER ADAPTER OUT,-,mate X1 P-,LI_NEG,passive
+batteries,X21,LiPo HEALTH PILOT OUT,1,mate X2.1,LI_OK_A,passive
+batteries,X21,LiPo HEALTH PILOT OUT,2,mate X2.2,LI_OK_B,passive
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,VIN,5V / VIN,ESP_5V,passive
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,3V3,3V3 output,3V3,passive
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GND,all GND pins,GND,passive
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO21,IO21 CAN TX,CAN_TX,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO22,IO22 CAN RX,CAN_RX,input
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO25,IO25 WD heartbeat,HEARTBEAT,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO26,IO26 permit,PERMIT,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO4,IO4 K2 command,K2_CMD,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO13,IO13 clutch command,CLUTCH_CMD,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO14,IO14 K2 feedback,K2_FB,input
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO36,IO36 safety feedback,SAFE_FB,input
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO32,IO32 HX L data,HX_L_DATA,input
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO33,IO33 HX L clock,HX_L_CLK,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO34,IO34 HX R data,HX_R_DATA,input
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO27,IO27 HX R clock,HX_R_CLK,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO18,IO18 SPI clock,SPI_CLK,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO23,IO23 SPI MOSI,SPI_MOSI,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO19,IO19 SPI MISO,SPI_MISO,input
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO16,IO16 encoder L CS,ENC_L_CS,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO17,IO17 encoder R CS,ENC_R_CS,output
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO35,IO35 pack ADC,VBAT_ADC,input
+esp32-can,U1,ESP32 DevKit V1 / WROOM-32,GPIO39,IO39 motor bus ADC,VBUS_ADC,input
+esp32-can,JP1,RUN POWER LINK,1,1,5V,passive
+esp32-can,JP1,RUN POWER LINK,2,2,ESP_5V,passive
+esp32-can,U4,SN65HVD230D,1,D / TX,CAN_TX,input
+esp32-can,U4,SN65HVD230D,4,R / RX,CAN_RX,output
+esp32-can,U4,SN65HVD230D,3,VCC,3V3,passive
+esp32-can,U4,SN65HVD230D,2,GND,GND,passive
+esp32-can,U4,SN65HVD230D,7,CANH,CAN_H,passive
+esp32-can,U4,SN65HVD230D,6,CANL,CAN_L,passive
+esp32-can,U4,SN65HVD230D,8,RS,GND,passive
+esp32-can,U4,SN65HVD230D,5,VREF,NC,passive
+esp32-can,R4,120R / controller end,1,1,CAN_H,passive
+esp32-can,R4,120R / controller end,2,2,CAN_L,passive
+esp32-can,R5,120R / motor R end,1,1,CAN_H,passive
+esp32-can,R5,120R / motor R end,2,2,CAN_L,passive
+esp32-can,C3,100nF / U4,1,1,3V3,passive
+esp32-can,C3,100nF / U4,2,2,GND,passive
+esp32-can,C4,10uF / CAN supply,1,1,3V3,passive
+esp32-can,C4,10uF / CAN supply,2,2,GND,passive
+esp32-can,R6,10k CAN TX pull-up,1,1,3V3,passive
+esp32-can,R6,10k CAN TX pull-up,2,2,CAN_TX,passive
+esp32-can,D2,CAN ESD / PESD2CAN,H,CAN H,CAN_H,passive
+esp32-can,D2,CAN ESD / PESD2CAN,L,CAN L,CAN_L,passive
+esp32-can,D2,CAN ESD / PESD2CAN,G,GND,GND,passive
+esp32-can,X3,CAN HARNESS,1,CAN H,CAN_H,passive
+esp32-can,X3,CAN HARNESS,2,CAN L,CAN_L,passive
+esp32-can,X3,CAN HARNESS,3,reference GND,GND,passive
+safety,U6,TPS3431 / 200ms watchdog,1,VDD,3V3,passive
+safety,U6,TPS3431 / 200ms watchdog,2,CWD,WD_TIME,passive
+safety,U6,TPS3431 / 200ms watchdog,3,EN,PERMIT,input
+safety,U6,TPS3431 / 200ms watchdog,4,GND,GND,passive
+safety,U6,TPS3431 / 200ms watchdog,5,SET1,3V3,passive
+safety,U6,TPS3431 / 200ms watchdog,6,WDI,HEARTBEAT,input
+safety,U6,TPS3431 / 200ms watchdog,7,WDO_N,WD_OK,open_collector
+safety,U6,TPS3431 / 200ms watchdog,8,ENOUT,WD_OK,open_collector
+safety,U6,TPS3431 / 200ms watchdog,EP,thermal pad,GND,passive
+safety,R7,10k / 200ms setting,1,1,3V3,passive
+safety,R7,10k / 200ms setting,2,2,WD_TIME,passive
+safety,R8,10k WD pull-up,1,1,3V3,passive
+safety,R8,10k WD pull-up,2,2,WD_OK,passive
+safety,R9,10k PERMIT pull-down,1,1,PERMIT,passive
+safety,R9,10k PERMIT pull-down,2,2,GND,passive
+safety,R10,10k WDI pull-down,1,1,HEARTBEAT,passive
+safety,R10,10k WDI pull-down,2,2,GND,passive
+safety,C5,100nF / watchdog,1,1,3V3,passive
+safety,C5,100nF / watchdog,2,2,GND,passive
+safety,K3,WATCHDOG RELAY 5V / 2NO,A1,coil +,5V,passive
+safety,K3,WATCHDOG RELAY 5V / 2NO,A2,coil -,WD_RELAY_LOW,passive
+safety,K3,WATCHDOG RELAY 5V / 2NO,13,NO contact 1,CH1_D,passive
+safety,K3,WATCHDOG RELAY 5V / 2NO,14,NO contact 1,CH1_RETURN,passive
+safety,K3,WATCHDOG RELAY 5V / 2NO,23,NO contact 2,CH2_C,passive
+safety,K3,WATCHDOG RELAY 5V / 2NO,24,NO contact 2,CH2_RETURN,passive
+safety,Q1,AO3400A,1,G,WD_GATE,passive
+safety,Q1,AO3400A,2,S,GND,passive
+safety,Q1,AO3400A,3,D,WD_RELAY_LOW,passive
+safety,R11,100R / Q1 gate,1,1,WD_OK,passive
+safety,R11,100R / Q1 gate,2,2,WD_GATE,passive
+safety,R12,100k gate pull-down,1,1,WD_GATE,passive
+safety,R12,100k gate pull-down,2,2,GND,passive
+safety,D3,SS14 / K3 flyback,A,A,WD_RELAY_LOW,passive
+safety,D3,SS14 / K3 flyback,K,K,5V,passive
+safety,SR1,SAFETY RELAY / select module,A1,24V supply,24V,passive
+safety,SR1,SAFETY RELAY / select module,A2,return,GND,passive
+safety,SR1,SAFETY RELAY / select module,CH1+,channel 1 source,CH1_SOURCE,passive
+safety,SR1,SAFETY RELAY / select module,CH1-,channel 1 return,CH1_RETURN,passive
+safety,SR1,SAFETY RELAY / select module,CH2+,channel 2 source,CH2_SOURCE,passive
+safety,SR1,SAFETY RELAY / select module,CH2-,channel 2 return,CH2_RETURN,passive
+safety,SR1,SAFETY RELAY / select module,RST+,reset source,RESET_SOURCE,passive
+safety,SR1,SAFETY RELAY / select module,RST-,reset return,RESET_RETURN,passive
+safety,SR1,SAFETY RELAY / select module,EDM+,feedback source,EDM_START,passive
+safety,SR1,SAFETY RELAY / select module,EDM-,feedback return,EDM_END,passive
+safety,SR1,SAFETY RELAY / select module,13,NO output 1,24V,passive
+safety,SR1,SAFETY RELAY / select module,14,NO output 1,SAFE_STAGE,passive
+safety,SR1,SAFETY RELAY / select module,23,NO output 2,SAFE_STAGE,passive
+safety,SR1,SAFETY RELAY / select module,24,NO output 2,SAFE24,passive
+safety,SR1,SAFETY RELAY / select module,33,status dry NO,3V3,passive
+safety,SR1,SAFETY RELAY / select module,34,status dry NO,SAFE_FB,passive
+safety,S1,LATCHING E-STOP / 2NC,11,NC1,CH1_SOURCE,passive
+safety,S1,LATCHING E-STOP / 2NC,12,NC1,CH1_A,passive
+safety,S1,LATCHING E-STOP / 2NC,21,NC2,CH2_SOURCE,passive
+safety,S1,LATCHING E-STOP / 2NC,22,NC2,CH2_A,passive
+safety,S2,HELD-TO-RUN / 2NO,13,NO1,CH1_A,passive
+safety,S2,HELD-TO-RUN / 2NO,14,NO1,CH1_B,passive
+safety,S2,HELD-TO-RUN / 2NO,23,NO2,CH2_A,passive
+safety,S2,HELD-TO-RUN / 2NO,24,NO2,CH2_C,passive
+safety,X2,BATTERY HEALTH PILOT,1,to selected monitor OK1,CH1_B,passive
+safety,X2,BATTERY HEALTH PILOT,2,from monitor OK2,CH1_D,passive
+safety,S3,MANUAL RESET / momentary NO,1,1,RESET_SOURCE,passive
+safety,S3,MANUAL RESET / momentary NO,2,2,RESET_RETURN,passive
+safety,R13,10k SAFE_FB pull-down,1,1,SAFE_FB,passive
+safety,R13,10k SAFE_FB pull-down,2,2,GND,passive
+safety,R14,10k K2_FB pull-down,1,1,K2_FB,passive
+safety,R14,10k K2_FB pull-down,2,2,GND,passive
+safety,D4,SS54 / K1 coil flyback,A,A,GND,passive
+safety,D4,SS54 / K1 coil flyback,K,K,K1_PLUS,passive
+safety,D8,SS510 / coil isolation,A,A,SAFE24,passive
+safety,D8,SS510 / coil isolation,K,K,K1_PLUS,passive
+coil-drivers,U7,SN74AHCT1G125,1,OE_N,GND,passive
+coil-drivers,U7,SN74AHCT1G125,2,A,K2_CMD,input
+coil-drivers,U7,SN74AHCT1G125,3,GND,GND,passive
+coil-drivers,U7,SN74AHCT1G125,4,Y,GATE5_0,output
+coil-drivers,U7,SN74AHCT1G125,5,VCC,5V,passive
+coil-drivers,R15,100R gate,1,1,GATE5_0,passive
+coil-drivers,R15,100R gate,2,2,MOS_GATE_0,passive
+coil-drivers,R16,10k gate pull-down,1,1,MOS_GATE_0,passive
+coil-drivers,R16,10k gate pull-down,2,2,GND,passive
+coil-drivers,R17,10k command pull-down,1,1,K2_CMD,passive
+coil-drivers,R17,10k command pull-down,2,2,GND,passive
+coil-drivers,Q2,IRL540N / 100V,1,G,MOS_GATE_0,passive
+coil-drivers,Q2,IRL540N / 100V,2,D / tab,K2_LOW,passive
+coil-drivers,Q2,IRL540N / 100V,3,S,GND,passive
+coil-drivers,C6,100nF / buffer,1,1,5V,passive
+coil-drivers,C6,100nF / buffer,2,2,GND,passive
+coil-drivers,U8,SN74AHCT1G125,1,OE_N,GND,passive
+coil-drivers,U8,SN74AHCT1G125,2,A,CLUTCH_CMD,input
+coil-drivers,U8,SN74AHCT1G125,3,GND,GND,passive
+coil-drivers,U8,SN74AHCT1G125,4,Y,GATE5_1,output
+coil-drivers,U8,SN74AHCT1G125,5,VCC,5V,passive
+coil-drivers,R18,100R gate,1,1,GATE5_1,passive
+coil-drivers,R18,100R gate,2,2,MOS_GATE_1,passive
+coil-drivers,R19,10k gate pull-down,1,1,MOS_GATE_1,passive
+coil-drivers,R19,10k gate pull-down,2,2,GND,passive
+coil-drivers,R20,10k command pull-down,1,1,CLUTCH_CMD,passive
+coil-drivers,R20,10k command pull-down,2,2,GND,passive
+coil-drivers,Q3,IRL540N / 100V,1,G,MOS_GATE_1,passive
+coil-drivers,Q3,IRL540N / 100V,2,D / tab,CLUTCH_LOW,passive
+coil-drivers,Q3,IRL540N / 100V,3,S,GND,passive
+coil-drivers,C7,100nF / buffer,1,1,5V,passive
+coil-drivers,C7,100nF / buffer,2,2,GND,passive
+coil-drivers,D5,SMBJ33CA / K2 coil,1,1,SAFE24,passive
+coil-drivers,D5,SMBJ33CA / K2 coil,2,2,K2_LOW,passive
+coil-drivers,F6,2A / clutch branch,1,1,SAFE24,passive
+coil-drivers,F6,2A / clutch branch,2,2,CLUTCH_PLUS,passive
+coil-drivers,CL1,LEFT RELEASE CLUTCH,+,24V coil +,CLUTCH_PLUS,passive
+coil-drivers,CL1,LEFT RELEASE CLUTCH,-,coil -,CLUTCH_LOW,passive
+coil-drivers,CL2,RIGHT RELEASE CLUTCH,+,24V coil +,CLUTCH_PLUS,passive
+coil-drivers,CL2,RIGHT RELEASE CLUTCH,-,coil -,CLUTCH_LOW,passive
+coil-drivers,D6,SMBJ33CA / CL1,1,1,CLUTCH_PLUS,passive
+coil-drivers,D6,SMBJ33CA / CL1,2,2,CLUTCH_LOW,passive
+coil-drivers,D7,SMBJ33CA / CL2,1,1,CLUTCH_PLUS,passive
+coil-drivers,D7,SMBJ33CA / CL2,2,2,CLUTCH_LOW,passive
+sensors,U9,HX711 module L,VCC,analog supply,5V,passive
+sensors,U9,HX711 module L,VDD,digital supply,3V3,passive
+sensors,U9,HX711 module L,GND,GND,GND,passive
+sensors,U9,HX711 module L,DAT,data,HX_L_DATA,output
+sensors,U9,HX711 module L,CLK,clock,HX_L_CLK,input
+sensors,U9,HX711 module L,E+,bridge excitation +,EXC_L,passive
+sensors,U9,HX711 module L,E-,bridge excitation -,GND,passive
+sensors,U9,HX711 module L,A+,signal +,FORCE_L_P,passive
+sensors,U9,HX711 module L,A-,signal -,FORCE_L_N,passive
+sensors,LC1,LOAD CELL L,E+,excitation +,EXC_L,passive
+sensors,LC1,LOAD CELL L,E-,excitation -,GND,passive
+sensors,LC1,LOAD CELL L,S+,signal +,FORCE_L_P,passive
+sensors,LC1,LOAD CELL L,S-,signal -,FORCE_L_N,passive
+sensors,U12,AS5048A module L,VCC,3.3V,3V3,passive
+sensors,U12,AS5048A module L,GND,GND,GND,passive
+sensors,U12,AS5048A module L,CLK,SPI clock,SPI_CLK,input
+sensors,U12,AS5048A module L,MOSI,SPI MOSI,SPI_MOSI,input
+sensors,U12,AS5048A module L,MISO,SPI MISO,SPI_MISO,tri_state
+sensors,U12,AS5048A module L,CS,chip select,ENC_L_CS,input
+sensors,U11,HX711 module R,VCC,analog supply,5V,passive
+sensors,U11,HX711 module R,VDD,digital supply,3V3,passive
+sensors,U11,HX711 module R,GND,GND,GND,passive
+sensors,U11,HX711 module R,DAT,data,HX_R_DATA,output
+sensors,U11,HX711 module R,CLK,clock,HX_R_CLK,input
+sensors,U11,HX711 module R,E+,bridge excitation +,EXC_R,passive
+sensors,U11,HX711 module R,E-,bridge excitation -,GND,passive
+sensors,U11,HX711 module R,A+,signal +,FORCE_R_P,passive
+sensors,U11,HX711 module R,A-,signal -,FORCE_R_N,passive
+sensors,LC2,LOAD CELL R,E+,excitation +,EXC_R,passive
+sensors,LC2,LOAD CELL R,E-,excitation -,GND,passive
+sensors,LC2,LOAD CELL R,S+,signal +,FORCE_R_P,passive
+sensors,LC2,LOAD CELL R,S-,signal -,FORCE_R_N,passive
+sensors,U13,AS5048A module R,VCC,3.3V,3V3,passive
+sensors,U13,AS5048A module R,GND,GND,GND,passive
+sensors,U13,AS5048A module R,CLK,SPI clock,SPI_CLK,input
+sensors,U13,AS5048A module R,MOSI,SPI MOSI,SPI_MOSI,input
+sensors,U13,AS5048A module R,MISO,SPI MISO,SPI_MISO,tri_state
+sensors,U13,AS5048A module R,CS,chip select,ENC_R_CS,input
+sensors,R21,10k encoder L CS pull-up,1,1,3V3,passive
+sensors,R21,10k encoder L CS pull-up,2,2,ENC_L_CS,passive
+sensors,R22,10k encoder R CS pull-up,1,1,3V3,passive
+sensors,R22,10k encoder R CS pull-up,2,2,ENC_R_CS,passive
+sensors,R23,100k 1% upper,1,1,PACK_SW,passive
+sensors,R23,100k 1% upper,2,2,VDIV_0,passive
+sensors,R24,10k 1% lower,1,1,VDIV_0,passive
+sensors,R24,10k 1% lower,2,2,GND,passive
+sensors,R25,1k ADC series,1,1,VDIV_0,passive
+sensors,R25,1k ADC series,2,2,VBAT_ADC,passive
+sensors,C8,100nF ADC filter,1,1,VBAT_ADC,passive
+sensors,C8,100nF ADC filter,2,2,GND,passive
+sensors,R26,100k 1% upper,1,1,MOTOR_BUS,passive
+sensors,R26,100k 1% upper,2,2,VDIV_1,passive
+sensors,R27,10k 1% lower,1,1,VDIV_1,passive
+sensors,R27,10k 1% lower,2,2,GND,passive
+sensors,R28,1k ADC series,1,1,VDIV_1,passive
+sensors,R28,1k ADC series,2,2,VBUS_ADC,passive
+sensors,C9,100nF ADC filter,1,1,VBUS_ADC,passive
+sensors,C9,100nF ADC filter,2,2,GND,passive
+sensors,C10,10uF / sensor rail,1,1,3V3,passive
+sensors,C10,10uF / sensor rail,2,2,GND,passive
