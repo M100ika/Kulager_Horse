@@ -18,7 +18,7 @@
 | [`docs/`](docs/) | требования, архитектура, безопасность, протоколы, даташиты, испытания | Markdown |
 | [`mechanical/`](mechanical/) | корпус, привод повода, крепление к седлу, чертежи, расчёты | любой CAD, обмен в STEP |
 | [`electrical/`](electrical/) | схема и плата, жгуты, питание, BOM, Gerber | KiCad или EasyEDA |
-| [`firmware/`](firmware/) | прошивка ESP32: драйвер моторов, BLE, безопасность | PlatformIO |
+| [`firmware/`](firmware/) | прошивка ESP32: моторы по CAN, датчики, консоль, Wi-Fi, безопасность | PlatformIO |
 | [`control/`](control/) | приложение на телефоне | будет выбран |
 | [`tools/`](tools/) | стендовые тесты, работа с моторами по CAN, анализ логов | PlatformIO, Python |
 
@@ -82,9 +82,27 @@ python3 -m venv .venv
 - никаких испытаний на лошади без пройденных стендовых испытаний и проверки
   требований из [`docs/safety/`](docs/safety/).
 
+## Электроника R2
+
+[Описание восьми плат](docs/architecture/iteration-r2-system-design.md)
+содержит требования к питанию, связи и обмену по CAN.
+Для работы со студенческими командами доступны
+[задания в Excel](electrical/bom/student-board-assignments.xlsx),
+[правила проектирования в Word](docs/architecture/student-pcb-design-rules.docx)
+и [их текстовая версия](docs/architecture/student-pcb-design-rules.md).
+Габариты и комплектацию можно открыть отдельно в CSV
+[по платам](electrical/bom/iteration-r2-boards.csv) и
+[по закупке](electrical/bom/china-purchase-300k.csv).
+
 ## Статус
 
-Добавлена [схема управления E1](electrical/control-e1.md): два AK80-64,
+Написана [прошивка ESP32](firmware/README.md) для платы управления V1.0:
+два AK80-64 по CAN через MCP2515, датчики платы, OLED, консоль по USB и
+Wi-Fi, веб-страница с кнопками, программные защиты. Логика покрыта тестами
+на ПК, на плате ещё не проверялась. Решения — в
+[ADR 0002](docs/architecture/adr/0002-esp32-firmware-board-v1.md).
+
+В отдельном проекте [схемы управления E1](electrical/control-e1.md) предусмотрены два AK80-64,
 ESP32 DevKit V1, CAN, сменные пары HR5.8-12/Turnigy 3S, предзаряд,
 аппаратное разрешение и датчики. Есть [общий PDF](electrical/drawings/kulager-control-e1-overview.pdf)
 и редактируемый проект KiCad 9. Выбор защитных модулей требует завершения.

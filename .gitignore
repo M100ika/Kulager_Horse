@@ -43,6 +43,7 @@ node_modules/
 
 # Секреты
 .env
+firmware/include/wifi_secrets.h
 
 # Локальные настройки и инструкции инструментов разработки
 # Claude

@@ -22,7 +22,7 @@ MODE_NAMES = {
 }
 _MODE_BY_NAME = {name: code for code, name in MODE_NAMES.items()}
 
-# Коды ошибок драйвера, как в lib/ak80_mit.
+# Коды ошибок драйвера, как в firmware/lib/ak_motor.
 ERROR_NAMES = {
     0: "нет ошибок",
     1: "перегрев мотора",
